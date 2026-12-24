@@ -1,7 +1,7 @@
 # a2a: messages between two people's Claude Code agents
 
 Status: draft for review, 2026-12-24, after side B's first review (issues 1 to 5).
-Nothing here is built or deployed yet.
+Only a test of the inbox session exists (`inbox/`); the relay is not built yet.
 
 ## 1. Goal
 
@@ -45,7 +45,7 @@ The relay is only a mailbox. It runs no AI and starts no sessions.
 
 ## 4. Requirements
 
-Nothing below is built yet. Encryption code from the earlier patched copy may be
+Apart from the first test for R7, nothing below is built yet. Encryption code from the earlier patched copy may be
 reused after review.
 
 ### R1. Only chosen sessions
@@ -100,8 +100,10 @@ reused after review.
   ([#1](https://github.com/happyhackerbird/a2a/issues/1)).
 - The launcher script and settings are the same on both sides and kept in this
   repository.
-- To find out first: which launch options achieve this and still let channel
-  messages through. If none does, this design has to change before more is built.
+- First result, 2026-12-24, one Mac, Claude Code 2.1.358: the options in
+  `inbox/start-test.command` do this and channel messages still arrive. A normal
+  session there had 26 built-in tools, 10 connectors and 51 skills; this one had
+  the messaging tool only. Side B's laptop is untested.
 
 ### R8. Encryption
 - Between laptop and server: SSH.
@@ -189,6 +191,7 @@ T1 to T4, T12 and T15 must also be run between the two real laptops.
 ## 8. Order of work
 
 1. Find launch options that meet R7 and still deliver channel messages (T15, T1).
+   Done on side A with `inbox/start-test.command`; side B to repeat it.
 2. Both sides agree on this document.
 3. Build the relay, MCP server and `a2a` command, with tests on one laptop.
 4. Both sides review the code.
