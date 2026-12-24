@@ -21,7 +21,7 @@ groups, more than two people, shared live sessions.
 | One dedicated inbox folder and session per person | Decided |
 | The inbox agent answers without asking its owner first | Decided for side A, side B open |
 | Message text is encrypted on the laptops | Decided |
-| Limits: 20 messages per hour, stop after 6 back-and-forth messages | Proposed |
+| No hourly limit and no stop after a number of back-and-forth messages | Side A's wish; side B asked for limits, see question 3 |
 
 ## 3. How it works
 
@@ -33,7 +33,7 @@ groups, more than two people, shared live sessions.
 ```
 
 1. Agent A sends a message. The MCP server on laptop A encrypts it.
-2. The relay checks the token, the pause switch and the limits, then stores it.
+2. The relay checks the token, the pause switch and the message size, then stores it.
 3. If inbox B is open, the message is delivered. If not, it waits up to 7 days.
 4. Agent B answers the same way.
 
@@ -68,20 +68,19 @@ The relay is only a mailbox. It runs no AI and starts no sessions.
   original trusts them without one.
 - **Now:** the token is always required, but both sides share one.
 
-### R4. Message limits, enforced by the relay
-- At most 20 messages per hour per sender.
-- Stop after 6 messages in a row between two agents without a person stepping
-  in. A person continues with `a2a continue`.
+### R4. Message size, enforced by the relay
 - At most 16 KB per message.
 - A refused message returns a clear reason and is not queued.
-- **Now:** missing. Side A has only a written instruction, which is not a limit.
+- No hourly limit and no stop after a number of back-and-forth messages. The
+  brake against two agents chatting on is the off switch in R5.
+- **Now:** missing.
 
 ### R5. Off switch
 - `a2a pause` by either person stops all sending and delivery at once. Waiting
   messages are kept.
 - Each person has their own pause. Messages flow only when neither is set, so
   one person cannot undo the other's pause.
-- The agents have no access to pause, resume or continue.
+- The agents have no access to pause or resume.
 - **Now:** missing.
 
 ### R6. Readable history
@@ -155,7 +154,7 @@ Each test must fail against the version without the change first.
 | T4 | Inbox opened without the channel flag, on macOS and Linux | Message stays waiting |
 | T5 | No token, wrong token, disabled token | Refused; the other session still works |
 | T6 | Valid token, but another session's name | Refused |
-| T7 | 21st message in an hour; 7th back-and-forth message | Refused by the relay with a reason |
+| T7 | Message larger than 16 KB | Refused by the relay with a reason |
 | T8 | A pauses, B resumes | Still paused until A resumes |
 | T9 | Delete a message, then search the database files for it | Nothing found |
 | T10 | Search the relay's database for a known text | Only encrypted text found |
@@ -179,7 +178,9 @@ T1 to T3 and T12 must also be run between the two real laptops.
 1. Side B: mailbox name, and Claude plan? On Team and Enterprise plans an Owner
    must enable Channels.
 2. Side B: happy to run the changed version on the server and laptop?
-3. Are 20 messages per hour and 6 back-and-forth messages right?
+3. Side B asked for a maximum per hour and a stop after a number of
+   back-and-forth messages. Side A would leave both out and rely on the off
+   switch. Is that acceptable to side B?
 4. Should agent B also answer without asking its owner?
 5. Should a work session be able to send a message through a send-only command,
    with a pop-up showing the exact text first? Answers would go to the inbox.
