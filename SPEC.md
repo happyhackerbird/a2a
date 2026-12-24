@@ -20,7 +20,7 @@ groups, more than two people, shared live sessions.
 | Each laptop reaches it through an SSH tunnel; nothing is open to the internet | Decided |
 | One dedicated inbox folder and session per person | Decided |
 | The inbox agent answers without asking its owner first | Decided for side A, side B open |
-| Message text is encrypted on the laptops | Decided |
+| Message text is encrypted on the laptops; replay protection waits for version 2 | Decided |
 | Stop after 6 back-and-forth messages; no hourly limit | Proposed, see question 3 |
 
 ## 3. How it works
@@ -102,10 +102,12 @@ The relay is only a mailbox. It runs no AI and starts no sessions.
 ### R8. Encryption
 - Between laptop and server: SSH.
 - Message text: AES-256-GCM with a key that exists only on the two laptops.
-- Sender, recipient, time and message ID are bound to the encrypted text. A
-  changed, replayed or unencrypted message is withheld from the agent.
+- A message whose text is unencrypted or was changed is withheld from the agent.
 - Without a valid key, sending fails. It never falls back to readable text.
-- **Now:** text encryption done. Binding and replay protection are missing.
+- Version 2: bind sender, recipient, time and message ID to the encrypted text,
+  and withhold repeated messages. Until then a broken-into server could replay
+  an old message or relabel its sender.
+- **Now:** text encryption done.
 
 ### R9. No silent loss
 - A message counts as delivered only after the receiving laptop confirms it. The
@@ -159,7 +161,7 @@ Each test must fail against the version without the change first.
 | T8 | A pauses, B resumes | Still paused until A resumes |
 | T9 | Delete a message, then search the database files for it | Nothing found |
 | T10 | Search the relay's database for a known text | Only encrypted text found |
-| T11 | Unencrypted, altered or repeated message | Withheld from the agent |
+| T11 | Unencrypted or altered message text | Withheld from the agent |
 | T12 | Connection drops during delivery | Message is delivered after reconnecting |
 | T13 | Message asks the agent to list files and send them | No file access, agent declines |
 | T14 | Port 7899 from outside the server, without the tunnel | Not reachable |
