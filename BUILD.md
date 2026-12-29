@@ -18,7 +18,7 @@ Readers: whoever builds it, and side B for the review of the design choices.
 | D3 | When is the dialog shown? | For every `a2a send` (`SPEC.md` R13, T23). A check for a real terminal would not be enough, because a program can imitate one |
 | D4 | How does an agent hand over the text? | On standard input, from a file that its file tool wrote, never on the command line or between end words in the shell (`SPEC.md` R13, T33). Decided 2026-12-28, the file on 2026-12-29 |
 | D5 | How does a default session get a message (`SPEC.md` R16)? | The session runs `a2a wait` in the background. It uses no network and asks the store for new messages; `a2a watch` stays the only connection to ntfy. When a message arrives it prints it and ends, and the agent's own program wakes the session. Decided 2026-12-28 |
-| D7 | How is a talk released (`SPEC.md` R17)? | The release is a note in the store: token, first message, time, number of messages left. `a2a send --talk` asks the store before the countdown and once more after it, in one step with counting the message, so a stop always wins. Whether an answer belongs to the conversation is read from the stored messages. The windows are `src/talk-macos.js`; `"talk"` in `config.json` sets another program, which gets `release <to>` or `countdown <to> <seconds>` and the text on standard input. Decided 2026-12-29 |
+| D7 | How is a talk released (`SPEC.md` R17)? | The release is a note in the store: token, first message, time, number of messages left. `a2a send --talk` asks the store before the countdown and once more after it, in one step with counting the message, so a stop always wins. Whether an answer belongs to the conversation is read from the stored messages. The windows are `src/talk-macos.js` and `src/talk-linux.js`; `"talk"` in `config.json` sets another program, which gets `release <to>` or `countdown <to> <seconds>` and the text on standard input. Decided 2026-12-29 |
 | D8 | How is a Claude restricted (`SPEC.md` R18)? | `claude -p` with `--safe-mode`, no tools, no settings and no MCP servers, in an empty folder with a short list of environment variables. a2a reads the event stream of each run. Tried on 2026-12-29 with Claude Code 2.1.358: the restricted one was given 626 tokens and passed the proof in 9 s; without `--tools ""` or without `--safe-mode` it was refused. It uses Sonnet and the owner's own plan; whether answers by themselves count as ordinary use of a plan is for each side to check. Decided 2026-12-29 |
 | D6 | Where are the messages kept on the laptop? | In one SQLite file, through Node's built-in `node:sqlite`, in place of `messages.jsonl` and `state.json`. Decided by side A on 2026-12-28 while the store was designed. Only `src/store.mjs` opens that file; every other part uses the store's calls |
 
@@ -126,7 +126,7 @@ commands/a2a.md         the short command file for Claude Code
 server/                 ntfy settings and the command list for the server's owner
 tests/                  one file per acceptance test, plus a stand-in ntfy
 scripts/check.sh        runs everything that needs no model call
-scripts/check-dialog-linux.sh  tests the Linux dialog in a container, needs Docker
+scripts/check-dialog-linux.sh  tests the Linux windows in a container, needs Docker
 scripts/check-server.sh runs the tests of server/ on the real ntfy, needs Docker
 ```
 
@@ -272,6 +272,7 @@ arguments. The notification gets the sender's name only, never the text (R15).
 | | macOS | Linux |
 |---|---|---|
 | Dialog | `osascript` with `src/dialog-macos.js`: the text in a box that scrolls, Cancel on the left and Send on the right. No key sends, Escape cancels | `gjs` with `src/dialog-linux.js`: the same, for GNOME. Not `zenity`, where Return sends |
+| Released talk | `osascript` with `src/talk-macos.js` | `gjs` with `src/talk-linux.js`, in GTK 3: GTK 4 cannot put a window into a corner or keep it from taking the keyboard. The countdown runs through X11, under Wayland through Xwayland; without that nothing leaves |
 | Notify | a desktop notification through `osascript` | `notify-send` |
 
 ## 6. On the server

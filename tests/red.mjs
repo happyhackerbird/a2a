@@ -117,7 +117,18 @@ const linux = [
   { test: "no key sends", gone: "keeping the keyboard away from Send", from: `focusable: false`, to: `focusable: true` },
   { test: "T28: the dialog shows", gone: "showing the text as it is", from: `set_text(text, -1)`, to: `set_text(text.trim(), -1)` },
   { test: "a text that is not", gone: "the check for valid UTF-8", from: `fatal: true`, to: `fatal: false` },
-].map((c) => ({ ...c, file: LINUX, in: "linux/dialog.linux" }));
+].map((c) => ({ ...c, file: LINUX, in: "linux/dialog.linux" })).concat([
+  { test: "T44: only a click", gone: "cancel as the answer unless Allow was clicked", from: `let answer = 'cancel'`, to: `let answer = 'allow'` },
+  { test: "T44: no key", gone: "keeping the keyboard away from Allow", from: `can_focus: false`, to: `can_focus: true` },
+  { test: "T44: the release shows", gone: "showing the text as it is", from: `set_text(text, -1)`, to: `set_text(text.trim(), -1)` },
+  { test: "T44: Stop stops", gone: "stopping when the button goes down", from: `stop.connect('pressed', () => { stopped = true; });`, to: `` },
+  { test: "T44: it does not take", gone: "being a popup", from: `type: Gtk.WindowType.POPUP, `, to: `` },
+  { test: "T44: it stands", gone: "choosing X11", from: `  GLib.unsetenv('GDK_BACKEND');\n`, to: `` },
+  { test: "T42: a screen", gone: "asking the screen lock", from: `return says.includes(true) || !says.includes(false);`, to: `return false;` },
+  { test: "T42: a screen", gone: "the hint of the login service", from: ` || login(session, 'Session', 'LockedHint') !== false`, to: `` },
+  { test: "T42: a screen", gone: "noticing another user", from: `login(session, 'Session', 'Active') !== true || `, to: `` },
+  { test: "T42: if nobody", gone: "taking no answer as locked", from: ` || !says.includes(false)`, to: `` },
+].map((c) => ({ ...c, file: "src/talk-linux.js", in: "linux/talk.linux" })));
 if (process.argv[2] === "linux") cases.splice(0, cases.length, ...linux);
 
 const run = (dir, c) => new Promise((done) => execFile(process.execPath,

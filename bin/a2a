@@ -74,7 +74,7 @@ const commands = {
     const limits = { minutes: wholeNumber("minutes", minutes, MAX_MINUTES), messages: wholeNumber("messages", messages, MAX_MESSAGES) };
     const { peer, talk: windows = WINDOWS, claude, terminal } = readConfig(), store = openLaptopStore();
     try {
-      if (!windows) throw new UserError("A talk cannot be released on this system yet. Every message needs a click");
+      if (alone && !terminal && process.platform !== "darwin") throw new UserError("A restricted Claude cannot be started on this system yet. Every message needs a click");
       const first = store.peek(re);
       if (!first) throw new UserError("There is no message with this ID on this laptop");
       if (alone) {

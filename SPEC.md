@@ -269,7 +269,9 @@ releases for itself; one side's release never counts for the other.
   apart; it is not a lock against a program on the same laptop.
 - Not in a session with client data: that session can reach it, and the owner may see a
   message only after it has left.
-- So far on macOS only. Elsewhere `a2a talk` says so, and every message needs a click.
+- On macOS and Linux. On Linux the lock is asked from the login service and from the
+  screen saver of GNOME or KDE. On a desktop without them it cannot be found out, so every
+  message needs a click.
 
 ### R18. Released talk with a restricted Claude
 For when the owner is away. Agreed on 2026-12-29
@@ -293,7 +295,8 @@ check for private-looking texts and "each side for itself" are those of R17. Dif
   that. So a2a refuses a summary with that address, and holds every answer that contains
   it, also in other spellings, for a click. Limit: a spelling a2a does not know gets through.
 - A sleeping laptop does nothing.
-- So far on macOS and with Claude Code only.
+- So far on macOS and with Claude Code only. Elsewhere `a2a talk --alone` says so, unless
+  `"terminal"` is set in `config.json`.
 
 ## 5. What this does not protect against
 
@@ -368,7 +371,7 @@ no longer exist.
 | T41 | "Stop"; `a2a talk --stop`, also during a countdown; the limits of time and number; the clock put back | Nothing leaves by itself any more |
 | T42 | The screen is locked, or the window does not work | Nothing leaves by itself |
 | T43 | Texts with an email address, a path, a key or a password, and a long one | The owner is asked. Normal sentences and links are not held |
-| T44 | The two windows on macOS | Exact text; no key allows it; "Stop" works; the small window does not take the keyboard |
+| T44 | The two windows on macOS and on Linux | Exact text; no key allows it; "Stop" works; the small window does not take the keyboard |
 | T45 | A talk with a restricted Claude: one click, then questions, a thank-you, and a message of another conversation | It answers only in the conversation, once each, without a click; it gets exactly the summary that was shown |
 | T46 | The restricted Claude has a tool, can read a planted secret, or was given too much | Refused before the owner is asked |
 | T47 | It uses a tool, or is given more than the talk, during the talk | That answer is not sent, and the talk ends |

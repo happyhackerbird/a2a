@@ -8,9 +8,9 @@ export const DEFAULT_MINUTES = 30, MAX_MINUTES = 120, DEFAULT_MESSAGES = 20, MAX
 export const COUNTDOWN_S = 20;
 const LONG_BYTES = 4000;
 
-// Only macOS has the two windows so far. Without them nothing can be released.
+const here = (file) => fileURLToPath(new URL(file, import.meta.url));
 export const WINDOWS = process.platform === "darwin"
-  ? ["/usr/bin/osascript", "-l", "JavaScript", fileURLToPath(new URL("talk-macos.js", import.meta.url))] : null;
+  ? ["/usr/bin/osascript", "-l", "JavaScript", here("talk-macos.js")] : ["gjs", "-m", here("talk-linux.js")];
 
 // It catches mistakes, not somebody who hides something on purpose. Anything found
 // only means that the owner is asked, so it may find too much.

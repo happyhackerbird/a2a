@@ -29,7 +29,7 @@ step(!(await release("1 of 6: press Return (nothing should happen), then click C
 const token = await release("2 of 6: click Allow.");
 step(Boolean(token), token ? "released" : "not released");
 await answer("3 of 6: go on typing somewhere for 20 seconds. The small window must not take your typing.", token, true, /Sent to/);
-await answer("4 of 6: lock the screen now (Control-Command-Q) and unlock it after a few seconds.", token, false, /the screen is locked/);
+await answer("4 of 6: lock the screen now (Control-Command-Q, on Linux mostly Super-L) and unlock it after a few seconds.", token, false, /the screen is locked/);
 await answer("5 of 6: click Stop in the small window.", token, false, /the owner stopped the talk/);
 await answer("6 of 6: nothing to do.", token, false, /not released any more/);
 

@@ -71,6 +71,14 @@ describe("a2a talk --alone", { concurrency: 3 }, () => {
     await has(window, "has ended", "the end");
   });
 
+  test("without a terminal for this system it says so before anything starts", { skip: process.platform === "darwin" }, async (t) => {
+    const { asked, calls, release, set } = await away(t);
+    set({ terminal: undefined });
+    assert.match((await release()).err, /cannot be started on this system yet/);
+    assert.equal(asked(), null);
+    assert.deepEqual(calls(), []);
+  });
+
   test("T46: if the proof fails, the owner is not even asked, and nothing starts", async (t) => {
     const { how, asked, release, window, set } = await away(t);
     for (const [what, why] of [[{ tools: ["Read"] }, /has tools/], [{ leak: "secret.txt" }, /could read a file/], [{ leak: "CLAUDE.md" }, /could read a file/], [{ tokens: 5878 }, /given more than it should be/]]) {

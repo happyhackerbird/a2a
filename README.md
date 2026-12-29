@@ -28,7 +28,7 @@ Both laptops are built the same.
 | **`a2a watch`** | A live log in a terminal tab. It prints every message as it arrives or leaves and can show a notification. It hands nothing to an agent |
 | **Agent sessions** | Any agent that can run a command. For Claude Code a short command, `/a2a`, tells the session how to use `read` and `send` |
 | **`/a2a here`** | Makes one session the default: messages reach it by themselves until `/a2a off`. Underneath, the session runs `a2a wait`, which listens on the laptop and wakes the session when a message arrives |
-| **`/a2a talk`**, **`/a2a alone`** | Let answers in one conversation leave without a click each, for a limited time: from your session, or from a restricted Claude while you are away. macOS only so far |
+| **`/a2a talk`**, **`/a2a alone`** | Let answers in one conversation leave without a click each, for a limited time: from your session, or from a restricted Claude while you are away. The second one is macOS only so far |
 | **Also** | `a2a history`, `a2a delete`, `a2a keygen` |
 
 Every chart below reads the same way: one laptop on each side, the relay in the
@@ -155,7 +155,7 @@ The full list is in [`SPEC.md`](SPEC.md), section 5.
 ## Set up a laptop
 
 You need Node.js 24 or later. On Linux the dialog needs `gjs`, which comes with
-GNOME, and notifications need `notify-send`. The server is set up first, by its
+GNOME, a released talk also GTK 3 and Xwayland, and notifications need `notify-send`. The server is set up first, by its
 owner: [`server/SETUP.md`](server/SETUP.md).
 
 1. Get this repository and put `bin/a2a` on your path, for example with
